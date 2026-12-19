@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northwind Executive Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        .card {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid #334155;
+            padding: 48px 40px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 520px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        h1 {
+            font-size: 28px;
+            margin: 0 0 14px;
+            color: #38bdf8;
+        }
+        p {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        .btn-dashboard {
+            display: inline-block;
+            text-decoration: none;
+            background: #0284c7;
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .btn-dashboard:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Northwind Live Analytics</h1>
+        <p>
+            End-to-end analytics dashboard tracking sales, fulfillment efficiency, and regional growth from an automated <strong>Northwind Data Warehouse</strong>.
+        </p>
+        <a href="/dashboard" class="btn-dashboard">Open Dashboard &rarr;</a>
+    </div>
+</body>
+</html>

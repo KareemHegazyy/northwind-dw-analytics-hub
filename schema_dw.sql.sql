@@ -9,7 +9,7 @@ DROP TABLE IF EXISTS dim_date;
 -- 1. جدول العملاء
 CREATE TABLE dim_customers (
     customer_key SERIAL PRIMARY KEY,
-    customer_id CHAR(5) NOT NULL,
+    customer_id VARCHAR(10) NOT NULL UNIQUE, -- مهم للـ UPSERT
     company_name VARCHAR(40) NOT NULL,
     contact_name VARCHAR(30) NULL,
     contact_title VARCHAR(30) NULL,
@@ -23,7 +23,7 @@ CREATE TABLE dim_customers (
 -- 2. جدول الموظفين
 CREATE TABLE dim_employees (
     employee_key SERIAL PRIMARY KEY,
-    employee_id INT NOT NULL,
+    employee_id INT NOT NULL UNIQUE, -- مهم للـ UPSERT
     first_name VARCHAR(10) NOT NULL,
     last_name VARCHAR(20) NOT NULL,
     title VARCHAR(30) NULL,
@@ -39,7 +39,7 @@ CREATE TABLE dim_employees (
 -- 3. جدول المنتجات
 CREATE TABLE dim_products (
     product_key SERIAL PRIMARY KEY,
-    product_id INT NOT NULL,
+    product_id INT NOT NULL UNIQUE, -- مهم للـ UPSERT
     product_name VARCHAR(40) NOT NULL,
     category_name VARCHAR(15) NULL,
     category_description TEXT NULL,
@@ -55,12 +55,12 @@ CREATE TABLE dim_products (
 -- 4. جدول شركات الشحن
 CREATE TABLE dim_shippers (
     shipper_key SERIAL PRIMARY KEY,
-    shipper_id INT NOT NULL,
+    shipper_id INT NOT NULL UNIQUE, -- مهم للـ UPSERT
     company_name VARCHAR(40) NOT NULL,
     phone VARCHAR(24) NULL
 );
 
--- 5. جدول التاريخ
+-- 5. جدول التاريخ (تم مده حتى 2030 عشان الأوردرات الجديدة متضربش Error)
 CREATE TABLE dim_date (
     date_key INT PRIMARY KEY, 
     full_date TIMESTAMP NOT NULL,
@@ -93,10 +93,13 @@ CREATE TABLE fact_sales (
     gross_amount NUMERIC(18,2) NOT NULL,
     discount_amount NUMERIC(18,2) NOT NULL,
     net_amount NUMERIC(18,2) NOT NULL,
-    freight REAL NULL
+    freight REAL NULL,
+
+    -- قيد مركب عشان نمنع تكرار نفس المنتج في نفس الأوردر ونعمل UPSERT
+    CONSTRAINT uq_fact_order_product UNIQUE (order_id, product_key)
 );
 
--- 7. تعبئة جدول التاريخ (من 1996 إلى 1999)
+-- 7. تعبئة جدول التاريخ (من 1996 إلى 2030)
 INSERT INTO dim_date (
     date_key, full_date, day_of_week, day_name, day_of_month,
     month_number, month_name, quarter, year, is_weekend
@@ -112,4 +115,5 @@ SELECT
     EXTRACT(QUARTER FROM d)::SMALLINT AS quarter,
     EXTRACT(YEAR FROM d)::SMALLINT AS year,
     CASE WHEN EXTRACT(ISODOW FROM d) IN (6, 7) THEN TRUE ELSE FALSE END AS is_weekend
-FROM generate_series('1996-01-01'::TIMESTAMP, '1999-12-31'::TIMESTAMP, '1 day'::INTERVAL) AS d;
+FROM generate_series('1996-01-01'::TIMESTAMP, '2030-12-31'::TIMESTAMP, '1 day'::INTERVAL) AS d
+ON CONFLICT (date_key) DO NOTHING;
