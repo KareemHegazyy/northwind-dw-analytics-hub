@@ -23,6 +23,8 @@ An **end-to-end Data Engineering & Business Intelligence project** built on the 
 
 ## Dashboard Preview
 
+> 🌐 **[Open Live Interactive Dashboard](https://kareemhegazyy.github.io/northwind-dw-analytics-hub/live_demo.html)**
+
 ![Northwind Analytics Hub Dashboard](dashboard_preview.png)
 
 > *Dark-themed, compact 3x2 executive layout designed for zero-clutter readability and fast decision-making.*
