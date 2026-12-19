@@ -1,6 +1,6 @@
 Northwind Analytics Hub | End-to-End Data Engineering Pipeline
 
-An end-to-end Data Engineering & Business Intelligence project built on the Northwind dataset. The pipeline extracts transactional data from a PostgreSQL OLTP database, orchestrates automated ETL workflows using Apache Airflow, loads the data into a Star Schema Data Warehouse, and serves an interactive executive dashboard via Plotly & Flask.
+An end-to-end Data Engineering & Business Intelligence project built on the classic Northwind dataset. The pipeline extracts transactional data from a PostgreSQL OLTP database, orchestrates automated ETL workflows using Apache Airflow, loads the data into a Star Schema Data Warehouse, and serves an interactive executive dashboard via Plotly & Flask.
 
 Architecture & Data Flow
 
