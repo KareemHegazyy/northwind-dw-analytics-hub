@@ -97,4 +97,4 @@ northwind-dw-analytics-hub/
 ## Author
 
 **Kareem Mohamed Hegazy**  
-*Connect with me on [LinkedIn](YOUR_LINKEDIN_URL) | Explore more on [GitHub](https://github.com/YOUR_USERNAME)*
+*Connect with me on [LinkedIn](www.linkedin.com/in/kareem-hegazy-) | Explore more on [GitHub](https://github.com/KareemHegazyy)*
